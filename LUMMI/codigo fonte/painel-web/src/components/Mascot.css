@@ -1,0 +1,107 @@
+.mascot {
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 82%;
+  filter: drop-shadow(0 11px 9px rgba(151, 96, 119, .13));
+}
+
+.mascot--mini { width: 48px; height: 48px; }
+.mascot--small { width: 118px; height: 118px; }
+.mascot--medium { width: 38%; max-width: 160px; height: auto; }
+.mascot--large { width: 240px; height: 240px; }
+.mascot--welcome { width: min(66vw, 270px); height: auto; }
+
+.mascot-shadow { fill: #8d5b70; opacity: .14; transform-origin: center; }
+.mascot-body { transform-box: fill-box; transform-origin: 50% 82%; animation: lummi-float 3.8s ease-in-out infinite; }
+.mascot-head { transform-box: view-box; transform-origin: 120px 160px; }
+.mascot-antenna { transform-box: view-box; transform-origin: 120px 48px; animation: lummi-antenna 4.2s ease-in-out infinite; }
+.mascot-arm { transform-box: view-box; }
+.mascot-arm--left { transform-origin: 64px 151px; }
+.mascot-arm--right { transform-origin: 176px 151px; }
+.mascot-eyes { transform-box: fill-box; transform-origin: center; animation: lummi-blink 5s 1.5s infinite; }
+.mascot-eyes--sleepy { animation: none; }
+.mascot-eye { fill: #fff0f7; }
+.mascot-eye-glint { fill: #fff; opacity: .95; }
+.mascot-mouth { fill: #ffb0ca; }
+.mascot-sleep-z { fill: #ffe4ef; }
+
+.mascot--entering { animation: lummi-arrive 900ms cubic-bezier(.2,.8,.3,1) both; }
+.mascot--entering .mascot-arm--right { animation: lummi-wave 420ms 750ms ease-in-out 4 alternate; }
+.mascot--wave .mascot-arm--right { animation: lummi-wave 420ms ease-in-out 4 alternate; }
+.mascot--celebrate .mascot-body,
+.mascot--jump .mascot-body { animation: lummi-jump 760ms cubic-bezier(.2,.7,.3,1) 2; }
+.mascot--celebrate .mascot-arm--left { animation: lummi-cheer-left 360ms ease-in-out 4 alternate; }
+.mascot--celebrate .mascot-arm--right { animation: lummi-cheer-right 360ms ease-in-out 4 alternate; }
+.mascot--focused .mascot-head { animation: lummi-focus 2.8s ease-in-out infinite; }
+.mascot--sleeping .mascot-body { animation: lummi-sleep 3.5s ease-in-out infinite; }
+.mascot-state--excited .mascot-antenna { animation-duration: 1.2s; }
+.mascot-state--surprised .mascot-antenna { animation: lummi-surprise 500ms ease-out 1; }
+.mascot-state--focused .mascot-head { filter: drop-shadow(0 0 5px rgba(255, 215, 232, .55)); }
+
+@keyframes lummi-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes lummi-antenna {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes lummi-blink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(.08); }
+}
+
+@keyframes lummi-arrive {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lummi-wave {
+  from { transform: rotate(0); }
+  to { transform: rotate(-38deg); }
+}
+
+@keyframes lummi-cheer-left {
+  from { transform: rotate(0); }
+  to { transform: rotate(24deg); }
+}
+
+@keyframes lummi-cheer-right {
+  from { transform: rotate(0); }
+  to { transform: rotate(-38deg); }
+}
+
+@keyframes lummi-jump {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-13px); }
+  75% { transform: translateY(-2px); }
+}
+
+@keyframes lummi-focus {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes lummi-sleep {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes lummi-surprise {
+  0%, 100% { transform: rotate(0); }
+  40% { transform: rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot,
+  .mascot-body,
+  .mascot-head,
+  .mascot-antenna,
+  .mascot-arm,
+  .mascot-eyes {
+    animation: none !important;
+    transition: none !important;
+  }
+}

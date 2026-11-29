@@ -1,0 +1,22 @@
+﻿# Dependencias e arquivos gerados
+**/node_modules/
+**/dist/
+**/build/
+**/.vite/
+
+# Arquivos privados
+**/ProjectSecrets.h
+**/.env
+**/.env.*
+!**/.env.example
+
+# Arquivos compactados e backups
+*.zip
+
+# Logs e arquivos do sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
